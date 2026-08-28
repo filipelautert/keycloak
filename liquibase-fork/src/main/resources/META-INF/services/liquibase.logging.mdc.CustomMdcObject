@@ -1,0 +1,13 @@
+liquibase.logging.mdc.customobjects.ChangesetsRolledback
+liquibase.logging.mdc.customobjects.MdcChangesetExtended
+liquibase.logging.mdc.customobjects.DiffResultsSummary
+liquibase.logging.mdc.customobjects.ChangesetsUpdated
+liquibase.logging.mdc.customobjects.MdcChangeset
+liquibase.logging.mdc.customobjects.Version
+liquibase.logging.mdc.customobjects.RollbackSqlFile
+liquibase.logging.mdc.customobjects.ExceptionDetails
+liquibase.logging.mdc.customobjects.UpdateSummary
+liquibase.logging.mdc.customobjects.DuplicateChangesets
+liquibase.logging.mdc.customobjects.History
+liquibase.logging.mdc.customobjects.Status
+liquibase.logging.mdc.customobjects.SimpleStatus

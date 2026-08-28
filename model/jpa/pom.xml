@@ -68,8 +68,9 @@
             <artifactId>keycloak-model-storage-private</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.liquibase</groupId>
-            <artifactId>liquibase-core</artifactId>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-liquibase-fork</artifactId>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>jakarta.persistence</groupId>

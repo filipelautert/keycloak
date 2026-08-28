@@ -301,6 +301,7 @@
 
     <modules>
         <module>boms</module>
+        <module>liquibase-fork</module>
         <module>common</module>
         <module>core</module>
         <module>crypto</module>
