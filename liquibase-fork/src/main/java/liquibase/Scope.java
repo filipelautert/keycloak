@@ -17,7 +17,6 @@ import liquibase.logging.mdc.CustomMdcObject;
 import liquibase.logging.mdc.MdcManager;
 import liquibase.logging.mdc.MdcManagerFactory;
 import liquibase.logging.mdc.MdcObject;
-import liquibase.osgi.ContainerChecker;
 import liquibase.resource.ClassLoaderResourceAccessor;
 import liquibase.resource.ResourceAccessor;
 import liquibase.servicelocator.ServiceLocator;
@@ -141,7 +140,7 @@ public class Scope {
             }
 
             rootScope.values.put(Attr.serviceLocator.name(), serviceLocator);
-            rootScope.values.put(Attr.osgiPlatform.name(), ContainerChecker.isOsgiPlatform());
+            rootScope.values.put(Attr.osgiPlatform.name(), false);
             rootScope.values.put(Attr.deploymentId.name(), generateDeploymentId());
         }
         return scopeManager.get().getCurrentScope();

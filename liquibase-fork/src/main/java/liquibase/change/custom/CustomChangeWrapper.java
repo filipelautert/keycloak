@@ -12,7 +12,6 @@ import liquibase.util.ObjectUtil;
 
 import java.util.*;
 
-import liquibase.util.OsgiUtil;
 
 /**
  * Adapts CustomChange implementations to the standard change system used by Liquibase.
@@ -71,7 +70,7 @@ public class CustomChangeWrapper extends AbstractChange {
         try {
             Boolean osgiPlatform = Scope.getCurrentScope().get(Scope.Attr.osgiPlatform, Boolean.class);
             if (Boolean.TRUE.equals(osgiPlatform)) {
-                customChange = (CustomChange) OsgiUtil.loadClass(className).getConstructor().newInstance();
+                customChange = (CustomChange) Class.forName(className).getConstructor().newInstance();
             } else {
                 try {
                     customChange = (CustomChange) Class.forName(className, true, Scope.getCurrentScope().getClassLoader()).getConstructor().newInstance();
@@ -343,7 +342,7 @@ public class CustomChangeWrapper extends AbstractChange {
         try {
             Boolean osgiPlatform = Scope.getCurrentScope().get(Scope.Attr.osgiPlatform, Boolean.class);
             if (Boolean.TRUE.equals(osgiPlatform)) {
-                localCustomChange = (CustomChange) OsgiUtil.loadClass(className).getConstructor().newInstance();
+                localCustomChange = (CustomChange) Class.forName(className).getConstructor().newInstance();
             } else {
                 localCustomChange = (CustomChange) Class.forName(className, false, Scope.getCurrentScope().getClassLoader()).getConstructor().newInstance();
             }

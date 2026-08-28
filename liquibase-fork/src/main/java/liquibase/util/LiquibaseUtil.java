@@ -1,8 +1,6 @@
 package liquibase.util;
 
 import liquibase.Scope;
-import org.osgi.framework.Bundle;
-import org.osgi.framework.FrameworkUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -62,10 +60,9 @@ public class LiquibaseUtil {
     // the jar file.
     private static String getBuildInfo(String propertyId) {
         if (liquibaseBuildProperties == null) {
-            Boolean osgiPlatform = Scope.getCurrentScope().get(Scope.Attr.osgiPlatform, Boolean.class);
+            Boolean osgiPlatform = Boolean.FALSE;
             if (Boolean.TRUE.equals(osgiPlatform)) {
-                Bundle bundle = FrameworkUtil.getBundle(LiquibaseUtil.class);
-                URL propURL = bundle.getEntry("liquibase.build.properties");
+                URL propURL = null;
                 if (propURL == null) {
                     Scope.getCurrentScope().getLog(LiquibaseUtil.class).severe("Cannot read liquibase.build.properties");
                 } else {
