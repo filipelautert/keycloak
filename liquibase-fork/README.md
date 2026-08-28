@@ -62,7 +62,3 @@ from the random tokens `pg_dump` emits per run.
 What has not been done yet: running a full Keycloak distribution against a live database. The migration
 above was driven through the Liquibase API directly, with the custom changes stubbed out, because they
 need a `KeycloakSession` bound to the thread. That is the next step.
-
-Note for MySQL and MariaDB: the server needs `--character-set-server=utf8mb3`, otherwise changeset 1.9.1
-fails with "Row size too large" on the `REALM.CERTIFICATE` alter. This is not related to the fork, stock
-Liquibase behaves the same way.
